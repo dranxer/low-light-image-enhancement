@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 260" font-family="monospace" font-size="13">
+  <rect width="820" height="260" fill="#0b0e14"/>
+  <g fill="none" stroke="#E9A23B" stroke-width="1.5">
+    <rect x="20"  y="110" width="110" height="40" rx="6"/>
+    <rect x="170" y="110" width="120" height="40" rx="6"/>
+    <rect x="330" y="30"  width="150" height="40" rx="6"/>
+    <rect x="330" y="110" width="150" height="40" rx="6"/>
+    <rect x="330" y="190" width="150" height="40" rx="6"/>
+    <rect x="520" y="110" width="130" height="40" rx="6"/>
+    <rect x="690" y="110" width="110" height="40" rx="6"/>
+  </g>
+  <g fill="#e6e9ef" text-anchor="middle">
+    <text x="75"  y="134">Low-light</text>
+    <text x="230" y="134">Shallow conv</text>
+    <text x="405" y="54">scale-0</text>
+    <text x="405" y="134">scale-&#189;</text>
+    <text x="405" y="214">scale-&#188; + MHSA</text>
+    <text x="585" y="128">SK Fusion</text>
+    <text x="585" y="146">+ residual</text>
+    <text x="745" y="134">Enhanced</text>
+  </g>
+  <g stroke="#5a616d" stroke-width="1.2" fill="none" marker-end="url(#a)">
+    <path d="M130 130 H170"/>
+    <path d="M290 130 H320 M320 50 H330 M320 130 H330 M320 210 H330 M320 50 V210"/>
+    <path d="M480 50 H505 V120 H520 M480 130 H520 M480 210 H505 V140 H520"/>
+    <path d="M650 130 H690"/>
+  </g>
+  <defs>
+    <marker id="a" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
+      <path d="M0,0 L6,3 L0,6 Z" fill="#5a616d"/>
+    </marker>
+  </defs>
+</svg>

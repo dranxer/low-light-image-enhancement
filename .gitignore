@@ -1,0 +1,19 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+*.egg-info/
+
+# Data & artifacts
+data/
+runs/
+*.weights.h5
+*.keras
+*.png
+!docs/*.svg
+
+# OS / editor
+.DS_Store
+.idea/
+.vscode/
