@@ -72,6 +72,11 @@ python -m src.train --data-dir data/our485 --epochs 100 --batch-size 8 --patch-s
 
 Checkpoints and TensorBoard logs are written to `runs/`.
 
+Or train on a free Colab GPU: [`notebooks/train_lol.ipynb`](notebooks/train_lol.ipynb)
+[![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/dranxer/low-light-image-enhancement/blob/main/notebooks/train_lol.ipynb)
+downloads LOL, trains for about an hour on a T4, reports PSNR / SSIM on `eval15` and packs the
+weights for the browser demo.
+
 ## Enhance a single image
 
 ```bash
@@ -93,6 +98,7 @@ python -m src.train --eval-only --data-dir data/eval15 --weights runs/best.weigh
 | `src/metrics.py` | PSNR, SSIM, Charbonnier loss |
 | `src/train.py`   | Training / evaluation loop |
 | `src/infer.py`   | Single-image inference |
+| `notebooks/train_lol.ipynb` | One-click Colab training run on LOL |
 
 ## License
 
