@@ -90,6 +90,14 @@ def selective_kernel_fusion(inputs, filters):
     return layers.Add()(weighted)
 
 
+class ResizeLike(layers.Layer):
+    """Bilinear-resize inputs[0] to the spatial size of inputs[1] (works with dynamic H/W)."""
+
+    def call(self, inputs):
+        src, ref = inputs
+        return tf.image.resize(src, tf.shape(ref)[1:3], method="bilinear")
+
+
 def multi_scale_residual_block(x, filters, use_attention=False):
     """Three parallel resolution streams fused with selective-kernel fusion."""
     # scale 0 (full res)
@@ -97,10 +105,10 @@ def multi_scale_residual_block(x, filters, use_attention=False):
     s0 = dual_attention(conv(s0, filters))
 
     # scale 1 (½ res)
-    d1 = layers.AveragePooling2D()(x)
+    d1 = layers.AveragePooling2D(pool_size=2)(x)
     s1 = layers.Activation("relu")(conv(d1, filters))
     s1 = dual_attention(conv(s1, filters))
-    s1 = layers.UpSampling2D(interpolation="bilinear")(s1)
+    s1 = ResizeLike()([s1, x])
 
     # scale 2 (¼ res) — self-attention lives here
     d2 = layers.AveragePooling2D(pool_size=4)(x)
@@ -108,7 +116,7 @@ def multi_scale_residual_block(x, filters, use_attention=False):
     if use_attention:
         s2 = MultiHeadSelfAttention(filters)(s2)
     s2 = dual_attention(conv(s2, filters))
-    s2 = layers.UpSampling2D(size=4, interpolation="bilinear")(s2)
+    s2 = ResizeLike()([s2, x])
 
     fused = selective_kernel_fusion([s0, s1, s2], filters)
     return layers.Add()([x, conv(fused, filters)])
