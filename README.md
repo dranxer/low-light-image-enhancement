@@ -11,6 +11,22 @@ images. The core is a **MIRNet-style multi-scale residual network** extended wit
 
 ![architecture](docs/architecture.svg)
 
+## Results on LOL
+
+Trained with [`notebooks/train_lol.ipynb`](notebooks/train_lol.ipynb) on a free Colab T4
+(32 base filters, 439k parameters, best checkpoint after 6,000 steps) and scored on the
+15-pair `eval15` test split at full resolution:
+
+| | PSNR | SSIM |
+|---|---|---|
+| Dark input | 7.77 dB | – |
+| Self-attention MIRNet (this repo) | **21.01 dB** | **0.81** |
+
+The run log with per-image scores is in [`notebooks/train_lol_run.ipynb`](notebooks/train_lol_run.ipynb),
+and the same weights power the browser demo ([`web/model/lowlight.onnx`](web/model/lowlight.onnx)).
+
+![LOL eval15: input, model, reference](docs/lol_eval15_samples.jpg)
+
 ## Why self-attention on top of MIRNet
 
 Vanilla MIRNet keeps features at multiple spatial scales and fuses them, which is great for
